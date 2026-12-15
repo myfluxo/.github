@@ -1,0 +1,11 @@
+{
+  "name": "myfluxo rollback",
+  "description": "Preview or roll back a stage to a recorded release with the myfluxo CLI.",
+  "iconName": "octicon history",
+  "categories": [
+    "Deployment"
+  ],
+  "filePatterns": [
+    "infra/alchemy\\.run\\.ts$"
+  ]
+}

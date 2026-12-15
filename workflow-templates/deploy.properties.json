@@ -1,0 +1,11 @@
+{
+  "name": "myfluxo deploy",
+  "description": "Deploy the Alchemy stack in infra/ with the myfluxo CLI: production on release, staging on main.",
+  "iconName": "octicon rocket",
+  "categories": [
+    "Deployment"
+  ],
+  "filePatterns": [
+    "infra/alchemy\\.run\\.ts$"
+  ]
+}

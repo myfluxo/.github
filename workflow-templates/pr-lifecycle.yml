@@ -1,0 +1,22 @@
+name: PR lifecycle
+
+# Size and deploy-impact labels on every pull request (myfluxo/workflows, pr-lifecycle.yml).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-lifecycle-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lifecycle:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: myfluxo/workflows/.github/workflows/pr-lifecycle.yml@5ed9a376a7fdf8340a4b44fc1defc06c4f9c977a # v1.1.0

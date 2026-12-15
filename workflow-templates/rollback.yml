@@ -1,0 +1,37 @@
+name: Roll back
+
+# Previews, or with "apply" performs, a rollback of a stage to a recorded release
+# (myfluxo/workflows, rollback.yml). Start it by hand from the Actions tab.
+
+run-name: ${{ inputs.apply && 'Roll back' || 'Preview a rollback of' }} ${{ inputs.environment }} to ${{ inputs.release }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: The stage to roll back
+        type: choice
+        options: [production, staging]
+      release:
+        description: The release to go back to (its tag)
+        type: string
+        required: true
+      apply:
+        description: Move the Workers (unchecked only previews)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    permissions:
+      contents: write
+      packages: read
+    uses: myfluxo/workflows/.github/workflows/rollback.yml@5ed9a376a7fdf8340a4b44fc1defc06c4f9c977a # v1.1.0
+    with:
+      environment: ${{ inputs.environment }}
+      release: ${{ inputs.release }}
+      apply: ${{ inputs.apply }}
+    secrets: inherit
