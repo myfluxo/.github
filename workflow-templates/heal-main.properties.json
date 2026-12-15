@@ -1,8 +1,0 @@
-{
-  "name": "myfluxo heal main",
-  "description": "A draft revert or an issue when CI fails on main. Never merges.",
-  "iconName": "octicon tools",
-  "categories": [
-    "Automation"
-  ]
-}

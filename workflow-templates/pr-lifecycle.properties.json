@@ -1,8 +1,0 @@
-{
-  "name": "myfluxo PR lifecycle",
-  "description": "Size, deploy and migration labels on every pull request.",
-  "iconName": "octicon tag",
-  "categories": [
-    "Automation"
-  ]
-}
