@@ -1,0 +1,27 @@
+name: Release
+
+# Versions and publishes the workspace's packages to GitHub Packages (myfluxo/workflows,
+# release.yml) each time CI passes on a push to main.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [$default-branch]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    permissions:
+      contents: write
+      pull-requests: write
+      packages: write
+    uses: myfluxo/workflows/.github/workflows/release.yml@be5894000f0f2b9bd0f8a4d6a1a12185ead94c11 # v1.0.0
+    secrets:
+      RELEASE_PR_TOKEN: ${{ secrets.RELEASE_PR_TOKEN }}

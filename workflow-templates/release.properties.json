@@ -1,0 +1,11 @@
+{
+  "name": "myfluxo package release",
+  "description": "Changesets: version pull request, then publish to GitHub Packages.",
+  "iconName": "octicon package",
+  "categories": [
+    "Continuous integration"
+  ],
+  "filePatterns": [
+    "\\.changeset/config\\.json$"
+  ]
+}

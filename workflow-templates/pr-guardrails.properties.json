@@ -1,0 +1,8 @@
+{
+  "name": "myfluxo PR guardrails",
+  "description": "Conventional title, no secret files, applied migrations unchanged, size warning.",
+  "iconName": "octicon shield-check",
+  "categories": [
+    "Automation"
+  ]
+}
